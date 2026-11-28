@@ -9,7 +9,7 @@ Monorepo layout:
 | **`frontend/`** | Next.js, React, PDF.js, localStorage |
 | **`backend/`** | FastAPI, LangGraph, Pydantic |
 
-Docs: `ARCHITECTURE_BACKEND.md`, `ShipSure_Final_Architecture_and_Build_Plan.md`.
+Docs: `ARCHITECTURE_BACKEND.md`, `DEPLOY.md`, `GITHUB.md`.
 
 ## Quick start (two terminals)
 
@@ -47,7 +47,8 @@ NEXT_PUBLIC_FASTAPI_URL=http://localhost:8000
 | `npm run build:web` | Production build |
 | `npm run test:web:phase1` | Frontend static checks |
 | `npm run test:web:pdf` | PDF extraction + FastAPI validation (no LLM) |
-| `npm run generate-pdfs:phase1` | Fictional PDF pack in `frontend/public/test-pdfs/phase1/` |
+| `npm run generate-pdfs:phase1` | Writes PDFs to `frontend/public/test-pdfs/phase1/` (not committed) |
+| `npm run generate-pdfs:ocr --prefix frontend` | SSI OCR demo PDFs in `frontend/public/test-pdfs/ocr/` |
 | `npm run test:api` | Backend pytest |
 
 ## Phase status
