@@ -1,27 +1,17 @@
 {
-  "name": "shipsure",
-  "version": "0.1.0",
+  "name": "shipsure-monorepo",
   "private": true,
+  "description": "ShipSure — frontend (Next.js) + backend (FastAPI)",
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
-  },
-  "dependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "next": "15.1.0"
-  },
-  "devDependencies": {
-    "typescript": "^5",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "postcss": "^8",
-    "tailwindcss": "^3.4.1",
-    "eslint": "^9",
-    "eslint-config-next": "15.1.0",
-    "@eslint/eslintrc": "^3"
+    "dev:web": "npm run dev --prefix frontend",
+    "dev:web:clean": "npm run dev:clean --prefix frontend",
+    "build:web": "npm run build --prefix frontend",
+    "lint:web": "npm run lint --prefix frontend",
+    "test:web:phase1": "npm run test:phase1 --prefix frontend",
+    "test:web:pdf": "npm run test:phase1:pdf --prefix frontend",
+    "generate-pdfs:phase1": "npm run generate-pdfs:phase1 --prefix frontend",
+    "test:web:smoke": "npm run test:phase1:smoke --prefix frontend",
+    "test:api": "cd backend && python -m pytest -q",
+    "install:web": "npm install --prefix frontend"
   }
 }

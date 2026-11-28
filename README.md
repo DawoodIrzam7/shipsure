@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ShipSure
 
-## Getting Started
+**Analyze. Validate. Ship Confidently.**
 
-First, run the development server:
+Monorepo layout:
+
+| Folder | Stack |
+|--------|--------|
+| **`frontend/`** | Next.js, React, PDF.js, localStorage |
+| **`backend/`** | FastAPI, LangGraph, Pydantic |
+
+Docs: `ARCHITECTURE_BACKEND.md`, `ShipSure_Final_Architecture_and_Build_Plan.md`.
+
+## Quick start (two terminals)
+
+### Terminal 1 — Frontend (:3000)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run install:web
+cp frontend/.env.example frontend/.env.local
+npm run dev:web:clean
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Terminal 2 — Backend (:8000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd backend
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env
+uvicorn app.main:app --reload --port 8000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+In `frontend/.env.local`:
 
-## Learn More
+```env
+NEXT_PUBLIC_FASTAPI_URL=http://localhost:8000
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Root scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | Action |
+|---------|--------|
+| `npm run dev:web` | Next.js dev server |
+| `npm run dev:web:clean` | Clear `frontend/.next` then dev |
+| `npm run build:web` | Production build |
+| `npm run test:web:phase1` | Frontend static checks |
+| `npm run test:web:pdf` | PDF extraction + FastAPI validation (no LLM) |
+| `npm run generate-pdfs:phase1` | Fictional PDF pack in `frontend/public/test-pdfs/phase1/` |
+| `npm run test:api` | Backend pytest |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Phase status
 
-## Deploy on Vercel
+- UI + PDF + persistence: **frontend**
+- Orchestration: **backend** (LangGraph), five agents + LiteLLM client prepared, **`AI_ENABLED=false`** (no live LLM calls)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Phase 3 — enable LiteLLM (backend only)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+In `backend/.env`:
+
+```env
+AI_ENABLED=true
+LITELLM_BASE_URL=https://apissidevbuddy-qa.ssidecisions.com/litellm/v1
+LITELLM_API_KEY=<your-key-in-backend-.env-only>
+LITELLM_MODEL_PRIMARY=Claude-sonnet-5-5
+LITELLM_MODEL_FAST=Claude-haiku
+```
+
+Verify gateway (before full workflow):
+
+```bash
+cd backend && python -m app.llm.verify_gateway
+```
+
+Single agent smoke (minimal tokens):
+
+```bash
+cd backend && python scripts/test_agent_live.py extract
+```
+
+Then set matching flags in `frontend/.env.local` for the Run analysis button.
+
+Do not run `build:web` while `dev:web` is running.
+
+Use **one frontend URL** for day-to-day work (`http://localhost:3000` with `npm run dev:web:clean`). A production `next start` on another port (e.g. 3001) has **separate localStorage** — projects created on :3000 will not appear on :3001.
