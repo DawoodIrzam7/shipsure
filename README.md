@@ -2,14 +2,14 @@
 
 **Analyze. Validate. Ship Confidently.**
 
-Monorepo layout:
+Multi-agent delivery assurance for vendor proposals: upload PDFs (with in-browser OCR), run five agents to build an evidence-backed commitment ledger, generate recommendations on demand, and model change impact. Next.js UI + FastAPI/LangGraph API; API keys stay on the server.
 
 | Folder | Stack |
 |--------|--------|
-| **`frontend/`** | Next.js, React, PDF.js, localStorage |
-| **`backend/`** | FastAPI, LangGraph, Pydantic |
+| **`frontend/`** | Next.js, React, PDF.js, Tesseract.js, localStorage |
+| **`backend/`** | FastAPI, LangGraph, Pydantic, LiteLLM |
 
-Docs: `ARCHITECTURE_BACKEND.md`, `DEPLOY.md`, `GITHUB.md`.
+Deploy: see **[DEPLOY.md](./DEPLOY.md)** (two Vercel projects: `frontend/` and `backend/`).
 
 ## Quick start (two terminals)
 
@@ -26,7 +26,7 @@ npm run dev:web:clean
 ```bash
 cd backend
 python -m venv .venv
-.venv\Scripts\activate
+.venv\Scripts\activate   # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
 uvicorn app.main:app --reload --port 8000
@@ -45,18 +45,9 @@ NEXT_PUBLIC_FASTAPI_URL=http://localhost:8000
 | `npm run dev:web` | Next.js dev server |
 | `npm run dev:web:clean` | Clear `frontend/.next` then dev |
 | `npm run build:web` | Production build |
-| `npm run test:web:phase1` | Frontend static checks |
-| `npm run test:web:pdf` | PDF extraction + FastAPI validation (no LLM) |
-| `npm run generate-pdfs:phase1` | Writes PDFs to `frontend/public/test-pdfs/phase1/` (not committed) |
-| `npm run generate-pdfs:ocr --prefix frontend` | SSI OCR demo PDFs in `frontend/public/test-pdfs/ocr/` |
-| `npm run test:api` | Backend pytest |
+| `npm run lint:web` | ESLint |
 
-## Phase status
-
-- UI + PDF + persistence: **frontend**
-- Orchestration: **backend** (LangGraph), five agents + LiteLLM client prepared, **`AI_ENABLED=false`** (no live LLM calls)
-
-### Phase 3 — enable LiteLLM (backend only)
+## Enable AI (backend only)
 
 In `backend/.env`:
 
@@ -68,20 +59,16 @@ LITELLM_MODEL_PRIMARY=Claude-sonnet-5-5
 LITELLM_MODEL_FAST=Claude-haiku
 ```
 
-Verify gateway (before full workflow):
+Optional gateway check:
 
 ```bash
 cd backend && python -m app.llm.verify_gateway
 ```
 
-Single agent smoke (minimal tokens):
+In `frontend/.env.local` for the Run analysis button:
 
-```bash
-cd backend && python scripts/test_agent_live.py extract
+```env
+NEXT_PUBLIC_AI_ENABLED=true
 ```
 
-Then set matching flags in `frontend/.env.local` for the Run analysis button.
-
-Do not run `build:web` while `dev:web` is running.
-
-Use **one frontend URL** for day-to-day work (`http://localhost:3000` with `npm run dev:web:clean`). A production `next start` on another port (e.g. 3001) has **separate localStorage** — projects created on :3000 will not appear on :3001.
+Do not run `build:web` while `dev:web` is running. Projects are stored in **browser localStorage** per origin (localhost vs Vercel are separate).

@@ -7,12 +7,6 @@
     "dev:web:clean": "npm run dev:clean --prefix frontend",
     "build:web": "npm run build --prefix frontend",
     "lint:web": "npm run lint --prefix frontend",
-    "test:web:phase1": "npm run test:phase1 --prefix frontend",
-    "test:web:pdf": "npm run test:phase1:pdf --prefix frontend",
-    "generate-pdfs:phase1": "npm run generate-pdfs:phase1 --prefix frontend",
-    "generate-pdfs:ocr": "npm run generate-pdfs:ocr --prefix frontend",
-    "test:web:smoke": "npm run test:phase1:smoke --prefix frontend",
-    "test:api": "cd backend && python -m pytest -q",
     "install:web": "npm install --prefix frontend"
   }
 }
