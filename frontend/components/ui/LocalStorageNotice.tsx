@@ -2,7 +2,7 @@
 
 export function LocalStorageNotice({ compact }: { compact?: boolean }) {
   const text =
-    "Data lives in this browser only (localStorage). It does not sync across devices, ports, or hosts — stay on one URL (e.g. localhost:3000 for dev).";
+    "Data lives in this browser only (localStorage). It does not sync across devices or browsers.";
   if (compact) {
     return (
       <p className="rounded-lg border border-slate-200/60 bg-white/60 px-3 py-2 text-xs text-slate-500">

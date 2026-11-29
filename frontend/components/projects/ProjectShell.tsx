@@ -29,10 +29,8 @@ export function ProjectShell({ children }: { children: React.ReactNode }) {
           browser.
         </p>
         <p className="text-slate-500">
-          Data is stored per browser origin — use the same host and port you
-          used when creating the project (e.g.{" "}
-          <span className="font-mono text-slate-700">localhost:3000</span>, not
-          a different port).
+          Data is stored per browser origin. Use the same site URL where you created
+          the project (for example your deployed demo link).
         </p>
       </div>
     );

@@ -71,4 +71,12 @@ In `frontend/.env.local` for the Run analysis button:
 NEXT_PUBLIC_AI_ENABLED=true
 ```
 
-Do not run `build:web` while `dev:web` is running. Projects are stored in **browser localStorage** per origin (localhost vs Vercel are separate).
+Do not run `build:web` while `dev:web` is running. Projects are stored in **browser localStorage** in this browser only; they do not sync across devices.
+
+## Screenshots
+![ShipSure 1](docs/screenshots/ShipSure1.png)
+![ShipSure 2](docs/screenshots/ShipSure2.png)
+![ShipSure 3](docs/screenshots/ShipSure3.png)
+![ShipSure 4](docs/screenshots/ShipSure4.png)
+![ShipSure 5](docs/screenshots/ShipSure5.png)
+![ShipSure 6](docs/screenshots/ShipSure6.png)
