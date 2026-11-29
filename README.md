@@ -53,7 +53,7 @@ In `backend/.env`:
 
 ```env
 AI_ENABLED=true
-LITELLM_BASE_URL=https://apissidevbuddy-qa.ssidecisions.com/litellm/v1
+LITELLM_BASE_URL=
 LITELLM_API_KEY=<your-key-in-backend-.env-only>
 LITELLM_MODEL_PRIMARY=Claude-sonnet-5-5
 LITELLM_MODEL_FAST=Claude-haiku
@@ -71,6 +71,7 @@ In `frontend/.env.local` for the Run analysis button:
 NEXT_PUBLIC_AI_ENABLED=true
 ```
 
+<<<<<<< HEAD
 Do not run `build:web` while `dev:web` is running. Projects are stored in **browser localStorage** in this browser only; they do not sync across devices.
 
 ## Screenshots
@@ -80,3 +81,6 @@ Do not run `build:web` while `dev:web` is running. Projects are stored in **brow
 ![ShipSure 4](docs/screenshots/ShipSure4.png)
 ![ShipSure 5](docs/screenshots/ShipSure5.png)
 ![ShipSure 6](docs/screenshots/ShipSure6.png)
+=======
+Do not run `build:web` while `dev:web` is running. Projects are stored in **browser localStorage** per origin (localhost vs Vercel are separate).
+>>>>>>> 5521a47932f86c2c4950a04f31210b5272bd11b4
