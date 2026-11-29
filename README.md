@@ -53,7 +53,7 @@ In `backend/.env`:
 
 ```env
 AI_ENABLED=true
-LITELLM_BASE_URL=https://apissidevbuddy-qa.ssidecisions.com/litellm/v1
+LITELLM_BASE_URL=
 LITELLM_API_KEY=<your-key-in-backend-.env-only>
 LITELLM_MODEL_PRIMARY=Claude-sonnet-5-5
 LITELLM_MODEL_FAST=Claude-haiku
